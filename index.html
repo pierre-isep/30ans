@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
   <a class="skip" href="#repondre">Aller directement au formulaire</a>
@@ -148,27 +148,34 @@
           Proposées par Préférence Plein Air et encadrées par leurs moniteurs. Elles sont à ta charge, à régler sur place : compte environ 10 à 20&nbsp;€ par personne selon l'activité. Coche celles qui te tentent dans le formulaire, pour qu'on réserve les créneaux.
         </p>
 
-        <ul class="activites__liste">
+        <ul class="activites__liste activites__liste--photos">
           <li>
+            <img class="activite__photo" src="photos/canoe.jpg" width="686" height="446" loading="lazy" alt="Un canoë vert descend la Sarthe entre des bancs de galets et des arbres">
             <h3>Canoë-kayak</h3>
             <p>Huit kilomètres de descente de la Sarthe jusqu'à Fresnay-sur-Sarthe, ou une mini-balade de quatre kilomètres.</p>
             <p class="activite__meta">Une à trois heures</p>
           </li>
           <li>
+            <img class="activite__photo" src="photos/accrobranche.jpg" width="593" height="516" loading="lazy" alt="Ponts de singe et plateformes d'accrobranche suspendus entre les arbres">
             <h3>Accrobranche</h3>
             <p>Le parc dans les bois du Gasseau, avec plusieurs parcours de difficulté croissante.</p>
             <p class="activite__meta">Deux heures</p>
           </li>
           <li>
+            <img class="activite__photo" src="photos/escalade.jpg" width="554" height="554" loading="lazy" alt="Une grimpeuse encordée sur une paroi rocheuse en pleine nature">
             <h3>Escalade</h3>
             <p>Sur paroi naturelle, débutants bienvenus.</p>
             <p class="activite__meta">Deux heures, avec moniteur</p>
           </li>
           <li>
+            <img class="activite__photo" src="photos/tir-a-l-arc.jpg" width="447" height="447" loading="lazy" alt="Trois archers face à des cibles en lisière de bois">
             <h3>Tir à l'arc</h3>
             <p>Calme, concentration, et un peu de compétition entre nous.</p>
             <p class="activite__meta">Deux heures, avec moniteur</p>
           </li>
+        </ul>
+
+        <ul class="activites__liste activites__liste--texte">
           <li>
             <h3>Course d'orientation</h3>
             <p>Carte et boussole en main pour découvrir les Alpes Mancelles par équipes.</p>
@@ -240,7 +247,7 @@
     </div>
   </footer>
 
-  <script src="config.js?v=2"></script>
-  <script src="main.js?v=2"></script>
+  <script src="config.js?v=3"></script>
+  <script src="main.js?v=3"></script>
 </body>
 </html>

@@ -428,6 +428,32 @@ a:hover {
   margin: 0;
 }
 
+.activites__liste--photos {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 2.75rem clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.activites__liste--photos li {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.activite__photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 6px;
+  background: var(--lichen);
+  margin-bottom: 1.1rem;
+}
+
+.activites__liste--texte {
+  margin-top: clamp(2.75rem, 5vw, 3.5rem);
+  max-width: 48rem;
+}
+
 .activites__note {
   margin-top: clamp(2.5rem, 5vw, 3.5rem);
   max-width: 62ch;
