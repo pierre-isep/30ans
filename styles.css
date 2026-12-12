@@ -1,0 +1,557 @@
+/* Trente, au bord de la Sarthe
+   Palette : forêt et brume de la vallée, eau de la Sarthe, bruyère des Alpes Mancelles en septembre. */
+
+:root {
+  --brume: #e6ebe4;
+  --papier: #f5f7f2;
+  --foret: #1e3a30;
+  --foret-clair: #2a4a3d;
+  --schiste: #262a33;
+  --schiste-doux: #4f5661;
+  --bruyere: #87497a;
+  --bruyere-clair: #c08ab4;
+  --eau: #6f9d94;
+  --eau-clair: #b9d0c6;
+  --lichen: #c9d2b2;
+  --trait: #c3cbbd;
+
+  --display: "Gloock", "Iowan Old Style", Georgia, serif;
+  --texte: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --largeur: 72rem;
+  --gouttiere: clamp(1rem, 4vw, 2.5rem);
+  --respiration: clamp(4rem, 9vw, 7.5rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--brume);
+  color: var(--schiste);
+  font-family: var(--texte);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 1.1;
+  margin: 0;
+  color: var(--foret);
+}
+
+h2 {
+  font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+  letter-spacing: -0.01em;
+  margin-bottom: 1.25rem;
+}
+
+h3 {
+  font-size: 1.45rem;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+a {
+  color: var(--bruyere);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--bruyere-clair);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--largeur);
+  margin: 0 auto;
+  padding: 0 var(--gouttiere);
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 10;
+  background: var(--papier);
+  color: var(--foret);
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+}
+
+.skip:focus {
+  top: 1rem;
+}
+
+/* Bouton */
+
+.button {
+  display: inline-block;
+  font-family: var(--texte);
+  font-weight: 600;
+  font-size: 1.05rem;
+  text-decoration: none;
+  padding: 0.9rem 1.6rem;
+  border-radius: 999px;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.button--light {
+  background: var(--bruyere-clair);
+  color: #1b1920;
+}
+
+.button--light:hover {
+  background: #cf9ec3;
+  transform: translateY(-1px);
+}
+
+/* Accueil */
+
+.hero {
+  background: var(--foret);
+  color: var(--brume);
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero__inner {
+  width: 100%;
+  max-width: var(--largeur);
+  margin: 0 auto;
+  padding: clamp(3rem, 8vw, 6rem) var(--gouttiere);
+}
+
+.hero__hosts {
+  max-width: 34ch;
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+  color: var(--lichen);
+  margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.hero__title-wrap {
+  position: relative;
+  margin: 0 calc(var(--gouttiere) * -1);
+  padding: 0 var(--gouttiere);
+}
+
+.hero__title {
+  position: relative;
+  font-size: clamp(5.5rem, 24vw, 19rem);
+  line-height: 0.85;
+  letter-spacing: -0.03em;
+  color: var(--papier);
+  padding-bottom: 0.08em;
+}
+
+.hero__river {
+  position: absolute;
+  inset: -10% 0 -20% 0;
+  width: 100%;
+  height: 130%;
+  pointer-events: none;
+}
+
+.hero__river path {
+  fill: none;
+  stroke: var(--eau);
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: courant 2.6s cubic-bezier(0.45, 0.05, 0.25, 1) 0.3s forwards;
+}
+
+@keyframes courant {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.hero__facts {
+  margin-top: clamp(1.5rem, 4vw, 2.75rem);
+  max-width: 50rem;
+}
+
+.hero__date {
+  font-family: var(--display);
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  line-height: 1.2;
+  color: var(--papier);
+  margin-bottom: 0.5rem;
+}
+
+.hero__place {
+  color: var(--eau-clair);
+  font-size: 1.1rem;
+}
+
+.hero__cta {
+  margin-top: clamp(1.75rem, 4vw, 2.75rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+}
+
+.hero__deadline {
+  margin: 0;
+  color: var(--lichen);
+  font-size: 0.98rem;
+  max-width: 30ch;
+}
+
+/* Sections */
+
+.section {
+  padding: var(--respiration) 0;
+}
+
+.section__intro {
+  max-width: 62ch;
+  color: var(--schiste-doux);
+  font-size: 1.1rem;
+  margin-bottom: clamp(2rem, 5vw, 3.5rem);
+}
+
+.lead {
+  font-size: clamp(1.2rem, 2vw, 1.4rem);
+  line-height: 1.5;
+  color: var(--schiste);
+}
+
+/* Le lieu */
+
+.lieu__grid {
+  display: grid;
+  gap: clamp(2.5rem, 6vw, 5rem);
+}
+
+.lieu__texte {
+  max-width: 62ch;
+}
+
+.lieu__texte p:not(.lead) {
+  color: var(--schiste-doux);
+}
+
+.lieu__lien {
+  margin-top: 1.5rem;
+  font-weight: 500;
+}
+
+.lieu__infos {
+  margin: 0;
+  display: grid;
+  gap: 1.5rem;
+  align-content: start;
+}
+
+.lieu__infos div {
+  border-top: 1px solid var(--trait);
+  padding-top: 1rem;
+}
+
+.lieu__infos dt {
+  font-family: var(--display);
+  font-size: 1.25rem;
+  color: var(--foret);
+  margin-bottom: 0.25rem;
+}
+
+.lieu__infos dd {
+  margin: 0;
+  color: var(--schiste-doux);
+}
+
+@media (min-width: 860px) {
+  .lieu__grid {
+    grid-template-columns: 1.25fr 1fr;
+  }
+}
+
+/* Le programme */
+
+.programme {
+  background: var(--papier);
+}
+
+.jours {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: 46rem;
+}
+
+.jour {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: clamp(1rem, 3vw, 2rem);
+}
+
+.jour__riviere {
+  position: relative;
+  min-height: 100%;
+}
+
+.jour__riviere svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.jour__riviere path {
+  fill: none;
+  stroke: var(--eau);
+  stroke-width: 3;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.jour__riviere--fin path {
+  stroke-dasharray: 2 8;
+}
+
+.jour__point {
+  position: absolute;
+  top: 0.55rem;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  border-radius: 50%;
+  background: var(--bruyere);
+  box-shadow: 0 0 0 5px var(--papier);
+}
+
+.jour__contenu {
+  padding-bottom: clamp(2.5rem, 6vw, 3.75rem);
+}
+
+.jour h3 {
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  margin-bottom: 0.9rem;
+}
+
+.jour__moment {
+  display: block;
+  font-family: var(--texte);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--schiste-doux);
+  margin-top: 0.35rem;
+  letter-spacing: 0;
+}
+
+.jour ul,
+.pratique ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.jour__contenu li,
+.pratique li {
+  position: relative;
+  padding-left: 1.4rem;
+  margin-bottom: 0.55rem;
+}
+
+.jour__contenu li::before,
+.pratique li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.68em;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--eau);
+}
+
+/* Les activités */
+
+.activites__liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2.25rem clamp(2rem, 4vw, 3.5rem);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+}
+
+.activites__liste li {
+  border-top: 1px solid var(--trait);
+  padding-top: 1.1rem;
+}
+
+.activites__liste h3 {
+  margin-bottom: 0.5rem;
+}
+
+.activites__liste p {
+  color: var(--schiste-doux);
+  margin-bottom: 0.6rem;
+}
+
+.activites__liste .activite__meta {
+  color: var(--bruyere);
+  font-weight: 500;
+  font-size: 0.97rem;
+  margin: 0;
+}
+
+.activites__note {
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  max-width: 62ch;
+  color: var(--schiste-doux);
+  font-style: italic;
+}
+
+/* Pratique */
+
+.pratique {
+  background: var(--papier);
+}
+
+.pratique__colonnes {
+  display: grid;
+  gap: 2.5rem clamp(2rem, 6vw, 5rem);
+  margin-top: 2rem;
+}
+
+.pratique h3 {
+  margin-bottom: 1.1rem;
+}
+
+@media (min-width: 720px) {
+  .pratique__colonnes {
+    grid-template-columns: 1fr 1fr;
+    max-width: 56rem;
+  }
+}
+
+/* Répondre */
+
+.repondre__wrap {
+  display: grid;
+  gap: 2rem;
+}
+
+.repondre__intro {
+  max-width: 60ch;
+}
+
+.repondre__intro p {
+  color: var(--schiste-doux);
+  font-size: 1.1rem;
+}
+
+.formulaire {
+  max-width: 50rem;
+  width: 100%;
+}
+
+.formulaire iframe {
+  display: block;
+  width: 100%;
+  height: 2200px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--papier);
+}
+
+@media (min-width: 720px) {
+  .formulaire iframe {
+    height: 1900px;
+  }
+}
+
+.formulaire__attente {
+  border: 1.5px dashed var(--eau);
+  border-radius: 14px;
+  padding: clamp(2rem, 6vw, 3.5rem);
+  background: var(--papier);
+  color: var(--schiste-doux);
+  text-align: center;
+}
+
+.formulaire__attente p {
+  margin: 0;
+}
+
+.formulaire__secours {
+  color: var(--schiste-doux);
+  font-size: 0.97rem;
+  margin: 0;
+}
+
+/* Pied de page */
+
+.pied {
+  background: var(--foret);
+  color: var(--lichen);
+  padding: clamp(3rem, 7vw, 5rem) 0;
+}
+
+.pied__inner {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.pied__inner p {
+  max-width: 60ch;
+  margin: 0;
+}
+
+.pied__titre {
+  font-family: var(--display);
+  font-size: 2.6rem;
+  line-height: 1;
+  color: var(--papier);
+  margin-bottom: 0.75rem !important;
+}
+
+/* Mouvement réduit */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero__river path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  .button {
+    transition: none;
+  }
+}
